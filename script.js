@@ -68,16 +68,4 @@
     );
   }
 
-  const newsletterForm = document.getElementById("newsletterForm");
-  const newsletterEmail = document.getElementById("newsletterEmail");
-  const newsletterFeedback = document.getElementById("newsletterFeedback");
-  if (newsletterForm && newsletterEmail && newsletterFeedback) {
-    newsletterForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const email = newsletterEmail.value.trim();
-      if (!email) return;
-      newsletterFeedback.textContent = `Thanks! ${email} is subscribed for SearchBuss app & route updates.`;
-      newsletterForm.reset();
-    });
-  }
 })();
