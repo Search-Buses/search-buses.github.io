@@ -83,58 +83,11 @@
           </a>
         </div>
 
-        <div class="search-card" id="search-widget">
-          <form class="search-form" id="busSearchForm">
-            <div class="field-group">
-              <label for="fromInput">From</label>
-              <input type="text" id="fromInput" name="from" placeholder="e.g. Chennai" value="Chennai" required />
-            </div>
-
-            <button type="button" class="swap-btn" id="swapBtn" title="Swap cities" aria-label="Swap origin and destination">
-              &#8646;
-            </button>
-
-            <div class="field-group">
-              <label for="toInput">To</label>
-              <input type="text" id="toInput" name="to" placeholder="e.g. Bengaluru" value="Bengaluru" required />
-            </div>
-
-            <div class="field-group">
-              <label for="dateInput">Departure</label>
-              <input type="date" id="dateInput" name="date" required />
-            </div>
-
-            <div class="field-group field-group--sm">
-              <label for="seatsInput">Seats</label>
-              <select id="seatsInput" name="seats">
-                <option value="1">1 Seat</option>
-                <option value="2">2 Seats</option>
-                <option value="3">3 Seats</option>
-                <option value="4">4 Seats</option>
-              </select>
-            </div>
-
-            <button type="submit" class="btn btn-primary search-submit">Search Buses</button>
-          </form>
-
-          <div class="quick-routes">
-            <span>Popular:</span>
-            <button type="button" class="chip" data-from="Chennai" data-to="Bengaluru">Chennai &rarr; Bengaluru</button>
-            <button type="button" class="chip" data-from="Chennai" data-to="Coimbatore">Chennai &rarr; Coimbatore</button>
-            <button type="button" class="chip" data-from="Hyderabad" data-to="Bengaluru">Hyderabad &rarr; Bengaluru</button>
-            <button type="button" class="chip" data-from="Mumbai" data-to="Pune">Mumbai &rarr; Pune</button>
-          </div>
+        <div class="hero-bus-wrap" data-reveal>
+          <img src="bus.svg" alt="SearchBuss intercity coach illustration" class="hero-bus-img" id="heroBus" />
         </div>
 
-        <div class="results-panel" id="resultsPanel" hidden>
-          <div class="results-header">
-            <h2 id="resultsTitle">Available Coaches</h2>
-            <span class="results-meta" id="resultsMeta"></span>
-          </div>
-          <div class="results-list" id="resultsList"></div>
-        </div>
-
-        <div class="stats-bar">
+        <div class="stats-bar" data-reveal>
           <div class="stat">
             <strong>2,400+</strong>
             <span>Daily Routes</span>
@@ -157,33 +110,42 @@
 
     <section class="section" id="apps">
       <div class="container">
-        <div class="app-showcase">
+        <div class="app-showcase" data-reveal>
           <div class="app-showcase-copy">
             <span class="eyebrow">Mobile Experience</span>
             <h2>Download the Apps for a Better Experience</h2>
             <p>
-              While you can preview routes here on searchbuss.com, the SearchBuss Android and iOS apps are built for travelers on the move—with real-time bus tracking, instant delay notifications, one-tap seat selection, and offline boarding passes.
+              The SearchBuss Android and iOS apps are built for travelers on the move—with real-time bus tracking, instant delay notifications, one-tap seat selection, and offline boarding passes.
             </p>
             <ul class="app-perks">
               <li>Live GPS bus tracking &amp; arrival countdowns</li>
               <li>Instant price drop &amp; seat availability alerts</li>
               <li>Offline e-tickets &amp; quick boarding point directions</li>
             </ul>
-            <div class="app-cta-row app-cta-row--left">
-              <a href="#newsletterForm" class="store-btn">
-                <span class="store-icon" aria-hidden="true">&#9654;</span>
-                <span>
-                  <small>ANDROID APP</small>
-                  <strong>Google Play</strong>
-                </span>
-              </a>
-              <a href="#newsletterForm" class="store-btn">
-                <span class="store-icon" aria-hidden="true">&#63743;</span>
-                <span>
-                  <small>IOS APP</small>
-                  <strong>App Store</strong>
-                </span>
-              </a>
+            <div class="app-download-grid">
+              <div class="app-cta-row app-cta-row--left">
+                <a href="#newsletterForm" class="store-btn">
+                  <span class="store-icon" aria-hidden="true">&#9654;</span>
+                  <span>
+                    <small>ANDROID APP</small>
+                    <strong>Google Play</strong>
+                  </span>
+                </a>
+                <a href="#newsletterForm" class="store-btn">
+                  <span class="store-icon" aria-hidden="true">&#63743;</span>
+                  <span>
+                    <small>IOS APP</small>
+                    <strong>App Store</strong>
+                  </span>
+                </a>
+              </div>
+              <div class="qr-card">
+                <img src="qr-download.svg" alt="QR code to download SearchBuss Android and iOS app" width="110" height="110" />
+                <div>
+                  <strong>Scan to Download</strong>
+                  <span>Point your phone camera to get the Android or iOS app.</span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="phone-preview" aria-hidden="true">
@@ -212,71 +174,71 @@
 
     <section class="section section--alt" id="routes">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <span class="eyebrow">Top Corridors</span>
           <h2>Popular Bus Routes</h2>
-          <p>Click any corridor below to preview departure times and coach options.</p>
+          <p>Available in the SearchBuss Android &amp; iOS apps with live seat maps and GPS tracking.</p>
         </div>
 
         <div class="cards-grid cards-grid--3">
-          <article class="route-card" data-from="Chennai" data-to="Bengaluru">
+          <article class="route-card" data-reveal>
             <div class="route-top">
               <span class="route-tag">Express &bull; 6h 15m</span>
               <span class="route-price">From &#8377;549</span>
             </div>
             <h3>Chennai &rarr; Bengaluru</h3>
             <p>42+ daily AC Sleeper, Volvo Multi-Axle &amp; Seater departures from Koyambedu &amp; Kilambakkam.</p>
-            <button type="button" class="route-link">View Schedules &rarr;</button>
+            <a href="#apps" class="route-link">Track in App &rarr;</a>
           </article>
 
-          <article class="route-card" data-from="Chennai" data-to="Coimbatore">
+          <article class="route-card" data-reveal>
             <div class="route-top">
               <span class="route-tag">Overnight &bull; 8h 30m</span>
               <span class="route-price">From &#8377;699</span>
             </div>
             <h3>Chennai &rarr; Coimbatore</h3>
             <p>30+ daily overnight sleeper coaches with live GPS tracking and flexible boarding points.</p>
-            <button type="button" class="route-link">View Schedules &rarr;</button>
+            <a href="#apps" class="route-link">Track in App &rarr;</a>
           </article>
 
-          <article class="route-card" data-from="Hyderabad" data-to="Bengaluru">
+          <article class="route-card" data-reveal>
             <div class="route-top">
               <span class="route-tag">Sleeper &bull; 9h 10m</span>
               <span class="route-price">From &#8377;799</span>
             </div>
             <h3>Hyderabad &rarr; Bengaluru</h3>
             <p>55+ daily luxury Volvo &amp; Scania coaches connecting Gachibowli, Miyapur, and Majestic.</p>
-            <button type="button" class="route-link">View Schedules &rarr;</button>
+            <a href="#apps" class="route-link">Track in App &rarr;</a>
           </article>
 
-          <article class="route-card" data-from="Mumbai" data-to="Pune">
+          <article class="route-card" data-reveal>
             <div class="route-top">
               <span class="route-tag">Frequent &bull; 3h 30m</span>
               <span class="route-price">From &#8377;349</span>
             </div>
             <h3>Mumbai &rarr; Pune</h3>
             <p>Departures every 15 minutes via Expressway with AC Shivneri &amp; electric intercity coaches.</p>
-            <button type="button" class="route-link">View Schedules &rarr;</button>
+            <a href="#apps" class="route-link">Track in App &rarr;</a>
           </article>
 
-          <article class="route-card" data-from="Delhi" data-to="Jaipur">
+          <article class="route-card" data-reveal>
             <div class="route-top">
               <span class="route-tag">Highway &bull; 5h 20m</span>
               <span class="route-price">From &#8377;499</span>
             </div>
             <h3>Delhi &rarr; Jaipur</h3>
             <p>38+ daily AC Seater &amp; Sleeper services from Kashmere Gate, Dhaula Kuan, and Gurugram.</p>
-            <button type="button" class="route-link">View Schedules &rarr;</button>
+            <a href="#apps" class="route-link">Track in App &rarr;</a>
           </article>
 
-          <article class="route-card" data-from="Bengaluru" data-to="Mysuru">
+          <article class="route-card" data-reveal>
             <div class="route-top">
               <span class="route-tag">Shuttle &bull; 3h 00m</span>
               <span class="route-price">From &#8377;299</span>
             </div>
             <h3>Bengaluru &rarr; Mysuru</h3>
             <p>High-frequency nonstop AC coaches running all day from Satellite Bus Stand &amp; Silk Board.</p>
-            <button type="button" class="route-link">View Schedules &rarr;</button>
+            <a href="#apps" class="route-link">Track in App &rarr;</a>
           </article>
         </div>
       </div>
@@ -284,29 +246,29 @@
 
     <section class="section section--alt" id="features">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <span class="eyebrow">Why SearchBuss</span>
           <h2>Built for Clarity &amp; Speed</h2>
           <p>Everything you need to pick the right bus without clutter or surprise charges.</p>
         </div>
 
         <div class="cards-grid cards-grid--4">
-          <div class="feature-card">
+          <div class="feature-card" data-reveal>
             <div class="feature-icon">&#9889;</div>
             <h3>Instant Comparison</h3>
             <p>Side-by-side departure times, travel duration, and seat types in one clean view.</p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card" data-reveal>
             <div class="feature-icon">&#128205;</div>
             <h3>Boarding Clarity</h3>
             <p>Exact pickup &amp; drop-off landmarks so you never guess where your coach stops.</p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card" data-reveal>
             <div class="feature-icon">&#128179;</div>
             <h3>Transparent Fares</h3>
             <p>Clear base fares and taxes upfront—zero hidden convenience markups.</p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card" data-reveal>
             <div class="feature-icon">&#128737;</div>
             <h3>Verified Operators</h3>
             <p>Filter by ratings, AC Sleeper, Wi-Fi, charging ports, and live tracking.</p>
@@ -317,26 +279,26 @@
 
     <section class="section" id="how-it-works">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <span class="eyebrow">Simple Flow</span>
           <h2>How SearchBuss Works</h2>
         </div>
 
         <div class="steps-grid">
-          <div class="step-card">
+          <div class="step-card" data-reveal>
             <span class="step-num">01</span>
-            <h3>Enter Your Route</h3>
-            <p>Pick your origin, destination, and travel date to scan available intercity coaches.</p>
+            <h3>Download the App</h3>
+            <p>Install SearchBuss on Android or iOS for the fastest route and seat discovery.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card" data-reveal>
             <span class="step-num">02</span>
             <h3>Compare Coaches</h3>
             <p>Filter by departure window, AC/Sleeper type, operator rating, and fare.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card" data-reveal>
             <span class="step-num">03</span>
             <h3>Travel Confidently</h3>
-            <p>Lock in your preferred boarding point and receive instant trip details.</p>
+            <p>Track your coach live on GPS and keep your e-ticket ready offline.</p>
           </div>
         </div>
       </div>
@@ -368,7 +330,7 @@
 
     <section class="section">
       <div class="container">
-        <div class="cta-banner">
+        <div class="cta-banner" data-reveal>
           <div>
             <h2>Get Route Alerts &amp; Launch Updates</h2>
             <p>Be the first to know when new corridors and live operator feeds go live on searchbuss.com.</p>

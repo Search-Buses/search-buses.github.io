@@ -461,6 +461,80 @@ body {
   gap: 8px;
 }
 
+.hero-bus-wrap {
+  margin: 12px auto 18px;
+  max-width: 640px;
+  overflow: hidden;
+}
+
+.hero-bus-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 40px rgba(37, 99, 235, 0.35));
+  transform: translateX(var(--bus-shift, 0px));
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+.app-download-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.qr-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(5, 13, 29, 0.85);
+  border: 1px solid var(--border-subtle);
+  width: fit-content;
+}
+
+.qr-card img {
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.qr-card strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 2px;
+}
+
+.qr-card span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  max-width: 210px;
+}
+
+/* Scroll Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-bus-img {
+    transform: none;
+  }
+}
+
 .inline-link {
   color: var(--accent-sky);
   text-decoration: none;
@@ -785,13 +859,11 @@ body {
 }
 
 .route-link {
-  background: none;
-  border: none;
-  padding: 0;
+  display: inline-block;
+  text-decoration: none;
   color: var(--accent-sky);
   font-weight: 600;
   font-size: 0.9rem;
-  cursor: pointer;
 }
 
 .feature-icon {

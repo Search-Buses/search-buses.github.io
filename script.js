@@ -4,14 +4,6 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  const dateInput = document.getElementById("dateInput");
-  if (dateInput) {
-    const today = new Date();
-    const iso = today.toISOString().split("T")[0];
-    dateInput.min = iso;
-    dateInput.value = iso;
-  }
-
   const menuToggle = document.getElementById("menuToggle");
   const mobileNav = document.getElementById("mobileNav");
   if (menuToggle && mobileNav) {
@@ -34,85 +26,47 @@
     });
   }
 
-  const fromInput = document.getElementById("fromInput");
-  const toInput = document.getElementById("toInput");
-  const swapBtn = document.getElementById("swapBtn");
-  const seatsInput = document.getElementById("seatsInput");
-  const searchForm = document.getElementById("busSearchForm");
-  const resultsPanel = document.getElementById("resultsPanel");
-  const resultsTitle = document.getElementById("resultsTitle");
-  const resultsMeta = document.getElementById("resultsMeta");
-  const resultsList = document.getElementById("resultsList");
+  // Scroll-reveal animations
+  const revealTargets = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window && revealTargets.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
 
-  if (swapBtn && fromInput && toInput) {
-    swapBtn.addEventListener("click", () => {
-      const prevFrom = fromInput.value;
-      fromInput.value = toInput.value;
-      toInput.value = prevFrom;
+    revealTargets.forEach((el, index) => {
+      el.style.transitionDelay = `${Math.min((index % 4) * 70, 210)}ms`;
+      observer.observe(el);
     });
+  } else {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
   }
 
-  const sampleCoaches = [
-    { operator: "BlueLine Express", type: "Volvo 9600 Multi-Axle AC Sleeper", depart: "21:30", arrive: "04:15", duration: "6h 45m", fare: 649, seats: 14 },
-    { operator: "Navigo Intercity", type: "Scania AC Semi-Sleeper (2+2)", depart: "22:15", arrive: "04:45", duration: "6h 30m", fare: 549, seats: 9 },
-    { operator: "Midnight Cruiser", type: "AC Sleeper (2+1) • Live GPS", depart: "23:00", arrive: "05:30", duration: "6h 30m", fare: 749, seats: 6 }
-  ];
-
-  function renderResults(from, to, date, seats) {
-    if (!resultsPanel || !resultsTitle || !resultsMeta || !resultsList) return;
-
-    resultsTitle.textContent = `${from} → ${to}`;
-    resultsMeta.textContent = `${date} • ${seats} ${Number(seats) === 1 ? "Seat" : "Seats"}`;
-    resultsList.innerHTML = sampleCoaches
-      .map((coach) => {
-        const totalFare = coach.fare * Number(seats || 1);
-        return `
-          <div class="bus-row">
-            <div>
-              <div class="bus-operator">${coach.operator}</div>
-              <div class="bus-type">${coach.type}</div>
-            </div>
-            <div class="bus-time">
-              <strong>${coach.depart} &rarr; ${coach.arrive}</strong>
-              <span>Duration: ${coach.duration}</span>
-            </div>
-            <div class="bus-seats">${coach.seats} seats available</div>
-            <div class="bus-fare">
-              <strong>&#8377;${totalFare}</strong>
-              <small>Total for ${seats}</small>
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-
-    resultsPanel.removeAttribute("hidden");
-    resultsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  // Scroll-linked bus glide animation
+  const heroBus = document.getElementById("heroBus");
+  if (heroBus && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const shift = Math.min(window.scrollY * 0.18, 90);
+          heroBus.style.setProperty("--bus-shift", `${shift}px`);
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
   }
-
-  if (searchForm) {
-    searchForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const from = (fromInput?.value || "").trim();
-      const to = (toInput?.value || "").trim();
-      const date = dateInput?.value || "";
-      const seats = seatsInput?.value || "1";
-      if (!from || !to) return;
-      renderResults(from, to, date, seats);
-    });
-  }
-
-  document.querySelectorAll(".chip, .route-card").forEach((el) => {
-    el.addEventListener("click", () => {
-      const from = el.getAttribute("data-from");
-      const to = el.getAttribute("data-to");
-      if (from && to && fromInput && toInput) {
-        fromInput.value = from;
-        toInput.value = to;
-        renderResults(from, to, dateInput?.value || "", seatsInput?.value || "1");
-      }
-    });
-  });
 
   const newsletterForm = document.getElementById("newsletterForm");
   const newsletterEmail = document.getElementById("newsletterEmail");
@@ -122,7 +76,7 @@
       event.preventDefault();
       const email = newsletterEmail.value.trim();
       if (!email) return;
-      newsletterFeedback.textContent = `Thanks! ${email} is subscribed for searchbuss.com route updates.`;
+      newsletterFeedback.textContent = `Thanks! ${email} is subscribed for SearchBuss app & route updates.`;
       newsletterForm.reset();
     });
   }

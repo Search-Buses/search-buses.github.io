@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <linearGradient id="bodyGrad" x1="60" y1="60" x2="580" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="50%" stop-color="#0f2854"/>
+      <stop offset="100%" stop-color="#08152e"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="100" y1="80" x2="540" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="roadGlow" x1="20" y1="236" x2="620" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#2563eb" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="565" y1="185" x2="638" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Speed lines -->
+  <path d="M18 112H72M8 140H58M26 168H68" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Headlight beam -->
+  <path d="M566 178L638 156V218L566 196Z" fill="url(#beamGrad)"/>
+
+  <!-- Road line -->
+  <rect x="20" y="232" width="600" height="4" rx="2" fill="url(#roadGlow)"/>
+  <path d="M70 246H130M180 246H260M310 246H390M440 246H520" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 14"/>
+
+  <!-- Bus shadow -->
+  <ellipse cx="320" cy="230" rx="235" ry="11" fill="#020617" fill-opacity="0.75"/>
+
+  <!-- Main Coach Body -->
+  <path d="M84 82C84 67.64 95.64 56 110 56H516C542 56 562 74 568 102L576 154C578 168 576 198 560 202H94C86 202 80 196 80 188V82Z" fill="url(#bodyGrad)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2.5"/>
+
+  <!-- Roof AC Unit -->
+  <rect x="220" y="44" width="170" height="14" rx="7" fill="#0f2854" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2"/>
+
+  <!-- Accent Stripe -->
+  <path d="M82 152H573" stroke="#38bdf8" stroke-width="3.5"/>
+  <path d="M82 160H573" stroke="#6366f1" stroke-opacity="0.7" stroke-width="2"/>
+
+  <!-- Side Windows -->
+  <rect x="104" y="76" width="84" height="58" rx="8" fill="url(#glassGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="198" y="76" width="84" height="58" rx="8" fill="url(#glassGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="292" y="76" width="84" height="58" rx="8" fill="url(#glassGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="386" y="76" width="84" height="58" rx="8" fill="url(#glassGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Front Windshield -->
+  <path d="M482 76H532C544 76 552 84 555 98L562 134H482V76Z" fill="url(#glassGrad)" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.8"/>
+
+  <!-- Door -->
+  <rect x="486" y="142" width="38" height="58" rx="5" fill="#071226" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Headlight & Taillight -->
+  <rect x="556" y="176" width="16" height="14" rx="4" fill="#7dd3fc"/>
+  <rect x="80" y="174" width="10" height="16" rx="3" fill="#f43f5e"/>
+
+  <!-- Wheels -->
+  <circle cx="176" cy="204" r="28" fill="#040914" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="176" cy="204" r="14" fill="#0f2854" stroke="#60a5fa" stroke-width="2"/>
+  <circle cx="176" cy="204" r="5" fill="#38bdf8"/>
+
+  <circle cx="468" cy="204" r="28" fill="#040914" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="468" cy="204" r="14" fill="#0f2854" stroke="#60a5fa" stroke-width="2"/>
+  <circle cx="468" cy="204" r="5" fill="#38bdf8"/>
+
+  <!-- Brand label on coach -->
+  <text x="275" y="185" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="1">SEARCHBUSS</text>
+</svg>
