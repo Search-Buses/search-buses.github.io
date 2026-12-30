@@ -68,4 +68,30 @@
     );
   }
 
+  // Store button "Coming Soon" toast
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.removeAttribute("hidden");
+    window.requestAnimationFrame(() => {
+      toastEl.classList.add("is-visible");
+    });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+      setTimeout(() => toastEl.setAttribute("hidden", ""), 220);
+    }, 2800);
+  }
+
+  document.querySelectorAll(".store-btn").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      const platform = btn.getAttribute("data-platform") || "Mobile";
+      showToast(`SearchBuss for ${platform} — Coming Soon!`);
+    });
+  });
+
 })();

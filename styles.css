@@ -540,6 +540,32 @@ body {
   text-decoration: none;
 }
 
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 100;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(12, 26, 54, 0.96);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  box-shadow: 0 16px 40px -10px rgba(37, 99, 235, 0.65);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .inline-link:hover {
   text-decoration: underline;
 }

@@ -59,14 +59,14 @@
         </p>
 
         <div class="app-cta-row">
-          <a href="#apps" class="store-btn" aria-label="Get SearchBuss on Google Play for Android">
+          <a href="#apps" class="store-btn" data-platform="Android" aria-label="Get SearchBuss on Google Play for Android">
             <span class="store-icon" aria-hidden="true">&#9654;</span>
             <span>
               <small>GET IT ON</small>
               <strong>Google Play (Android)</strong>
             </span>
           </a>
-          <a href="#apps" class="store-btn" aria-label="Download SearchBuss on the App Store for iOS">
+          <a href="#apps" class="store-btn" data-platform="iOS" aria-label="Download SearchBuss on the App Store for iOS">
             <span class="store-icon" aria-hidden="true">&#63743;</span>
             <span>
               <small>DOWNLOAD ON THE</small>
@@ -116,14 +116,14 @@
             </ul>
             <div class="app-download-grid">
               <div class="app-cta-row app-cta-row--left">
-                <a href="#apps" class="store-btn">
+                <a href="#apps" class="store-btn" data-platform="Android">
                   <span class="store-icon" aria-hidden="true">&#9654;</span>
                   <span>
                     <small>ANDROID APP</small>
                     <strong>Google Play</strong>
                   </span>
                 </a>
-                <a href="#apps" class="store-btn">
+                <a href="#apps" class="store-btn" data-platform="iOS">
                   <span class="store-icon" aria-hidden="true">&#63743;</span>
                   <span>
                     <small>IOS APP</small>
@@ -188,6 +188,8 @@
       </div>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>
