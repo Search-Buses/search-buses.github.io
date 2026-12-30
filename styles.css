@@ -303,8 +303,8 @@ body {
 
 .app-showcase {
   display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
-  gap: 36px;
+  grid-template-columns: 1fr;
+  gap: 28px;
   align-items: center;
   background: linear-gradient(135deg, rgba(12, 26, 54, 0.92), rgba(7, 16, 35, 0.96));
   border: 1px solid var(--border-strong);
