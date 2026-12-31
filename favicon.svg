@@ -1,18 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0f284d"/>
-      <stop offset="100%" stop-color="#050b18"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2563eb"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <rect x="14" y="16" width="36" height="28" rx="7" stroke="url(#accent)" stroke-width="3"/>
-  <path d="M16 29H48" stroke="#38bdf8" stroke-width="2.5"/>
-  <circle cx="22" cy="37" r="2.5" fill="#38bdf8"/>
-  <circle cx="42" cy="37" r="2.5" fill="#38bdf8"/>
-  <path d="M21 44V49M43 44V49" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#0A66C2"/>
+  <!-- Speed lines on the left -->
+  <rect x="14" y="42" width="22" height="8" rx="4" fill="#FFFFFF"/>
+  <rect x="8" y="56" width="26" height="8" rx="4" fill="#FFFFFF"/>
+  <rect x="16" y="70" width="20" height="8" rx="4" fill="#FFFFFF"/>
+
+  <!-- Magnifying glass handle -->
+  <path d="M88 86L107 105" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Outer magnifying glass ring -->
+  <circle cx="64" cy="60" r="36" fill="#0A66C2" stroke="#FFFFFF" stroke-width="9"/>
+  <!-- Inner ring -->
+  <circle cx="64" cy="60" r="27" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Front-facing bus silhouette -->
+  <path d="M47 45C47 41.69 49.69 39 53 39H75C78.31 39 81 41.69 81 45V71C81 73.21 79.21 75 77 75H51C48.79 75 47 73.21 47 71V45Z" fill="#FFFFFF"/>
+  <!-- Side mirrors -->
+  <rect x="43" y="51" width="5" height="9" rx="2.5" fill="#FFFFFF"/>
+  <rect x="80" y="51" width="5" height="9" rx="2.5" fill="#FFFFFF"/>
+  <!-- Wheels -->
+  <rect x="50" y="74" width="7" height="6" rx="3" fill="#FFFFFF"/>
+  <rect x="71" y="74" width="7" height="6" rx="3" fill="#FFFFFF"/>
+  <!-- Roof bar & windshield -->
+  <rect x="56" y="42" width="16" height="2.5" rx="1.25" fill="#0A66C2"/>
+  <rect x="51" y="47" width="26" height="14" rx="3" fill="#0A66C2"/>
+  <!-- Headlights -->
+  <circle cx="54" cy="67" r="2.6" fill="#0A66C2"/>
+  <circle cx="74" cy="67" r="2.6" fill="#0A66C2"/>
 </svg>
